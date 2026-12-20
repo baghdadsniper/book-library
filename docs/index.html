@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Library — A personal reading tracker that stays out of your way</title>
+  <meta name="description" content="Book Library is a small PHP 8 and MySQL reading tracker: books with progress bars and status filters, live search, and notes kept with each book. Anas Ahmed Hassan's individual Web Programming project.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2318241d'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23f4efe5'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wide masthead-inner">
+      <a class="brand" href="#overview" aria-label="Book Library showcase, back to top">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10 5.4 7.4 5.2 5 5.8V18c2.4-.6 5-.4 7 .8 2-1.2 4.6-1.4 7-.8V5.8c-2.4-.6-5-.4-7 .8z"/><path d="M12 6.6v12.2"/></svg>
+        </span>
+        <span class="brand-text"><strong>Book Library</strong><small>The Reading Room</small></span>
+      </a>
+      <p class="masthead-note">A personal reading tracker, built with PHP 8 and MySQL</p>
+      <a class="masthead-src" href="https://github.com/baghdadsniper/book-library">Source on GitHub</a>
+    </div>
+    <div class="wide"><div class="double-rule" aria-hidden="true"></div></div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <a href="#overview">Title</a>
+    <a href="#features">Inside</a>
+    <a href="#screens">Plates</a>
+    <a href="#database">Data</a>
+    <a href="#run">Run</a>
+    <a href="#report">Report</a>
+  </nav>
+
+  <main id="main">
+    <!-- ---------------------------------------------------------- title -->
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div class="wide">
+        <div class="double-rule" aria-hidden="true"></div>
+        <div class="hero-sheet">
+          <p class="hero-overline">Web Programming, Individual Project</p>
+          <h1 id="hero-title">A personal reading tracker that <em>stays out of your way</em></h1>
+          <p class="hero-sub">Books, progress, status and notes in a small PHP + MySQL application.</p>
+
+          <div class="hero-facts" role="list" aria-label="Key facts">
+            <div role="listitem"><span class="fact-k">Collection</span><strong>8 seeded books and 8 notes</strong></div>
+            <div role="listitem"><span class="fact-k">Discovery</span><strong>Live search and status filters</strong></div>
+            <div role="listitem"><span class="fact-k">Queries</span><strong>PDO prepared statements</strong></div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#report">Read the project report</a>
+            <a class="btn btn-ghost" href="#run">Run it locally</a>
+          </div>
+          <p class="hero-byline">By Anas Ahmed Hassan, Alexandria National University</p>
+        </div>
+        <div class="double-rule" aria-hidden="true"></div>
+
+        <figure class="plate hero-plate" id="plate-01">
+          <div class="plate-frame">
+            <span class="plate-tab" aria-hidden="true">Plate 01</span>
+            <div class="browser">
+              <div class="browser-bar"><span class="dot" aria-hidden="true"></span>localhost/book-library</div>
+              <img src="assets/screens/01_collection.png" width="1440" height="960" alt="Book Library collection page headed Your books: a search box, status chips with counts (All 8, Reading 3, Not Started 2, On Hold 1, Completed 2), the line Showing 8 of 8 books, and cards for Deep Work by Cal Newport at 52% and Sapiens: A Brief History of Humankind by Yuval Noah Harari at 63%, each with its two notes listed underneath.">
+            </div>
+          </div>
+          <figcaption><strong>Plate 01, the collection.</strong> Eight seeded books, each with its status, progress bar and notes on one quiet page. Captured on the local XAMPP build, 20 December 2026.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------- features -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="column">
+        <header class="sec-head">
+          <p class="sec-kicker">Inside the app</p>
+          <h2 id="features-title">Three notes on how it works</h2>
+          <p class="sec-lede">The interface is deliberately plain: a shelf, a search bar, filters and notes that stay with the book they belong to.</p>
+        </header>
+
+        <div class="notes-panel">
+          <div class="notes-panel-head">
+            <span>Notes</span>
+            <span class="count-chip" aria-label="3 notes">3</span>
+          </div>
+
+          <article class="note" id="note-01">
+            <p class="note-meta"><span>Note 01</span><span>Collection</span></p>
+            <h3>Your shelf at a glance</h3>
+            <p class="note-body">Every book is a card with its author, progress bar, status and page count, calculated from the database.</p>
+            <ul class="note-points">
+              <li>Each card shows pages read against total pages, the percent complete and pages left.</li>
+              <li>Cards carry a catalogue number and list the notes written on that book underneath.</li>
+            </ul>
+            <a class="note-ref" href="#plate-01">See plate 01</a>
+          </article>
+
+          <article class="note" id="note-02">
+            <p class="note-meta"><span>Note 02</span><span>Search and filters</span></p>
+            <h3>Search and filter as you type</h3>
+            <p class="note-body">Filter by title or author, or by reading status. The result count and empty state update without a page reload.</p>
+            <ul class="note-points">
+              <li>Typing Clean narrows the shelf to Clean Code and changes the line to Showing 1 of 8 books.</li>
+              <li>Status chips carry live totals: all 8, reading 3, not started 2, on hold 1, completed 2.</li>
+            </ul>
+            <a class="note-ref" href="#plate-02">See plates 02 and 03</a>
+          </article>
+
+          <article class="note" id="note-03">
+            <p class="note-meta"><span>Note 03</span><span>Notes and writes</span></p>
+            <h3>Notes stay with the book</h3>
+            <p class="note-body">Capture a thought on any book and revisit it in place. Every write goes through a prepared statement.</p>
+            <ul class="note-points">
+              <li>A note is a row in <code>notes</code> linked to its book by a foreign key, and deleted with it through ON DELETE CASCADE.</li>
+              <li>Adding a note, editing a book and deleting a book are each handled by a small PHP script over PDO.</li>
+            </ul>
+            <a class="note-ref" href="#plate-07">See plate 07</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- plates -->
+    <section class="plates-band" id="screens" aria-labelledby="plates-title">
+      <div class="wide">
+        <header class="sec-head plates-head">
+          <p class="sec-kicker">Plates</p>
+          <h2 id="plates-title">Six more views of the reading room</h2>
+          <p class="sec-lede">Search, status filters, three dialogs and a closer look at the notes, all from the same seeded database.</p>
+        </header>
+
+        <div class="plates">
+          <figure class="plate" id="plate-02">
+            <div class="plate-frame">
+              <span class="plate-tab" aria-hidden="true">Plate 02</span>
+              <div class="browser">
+                <div class="browser-bar"><span class="dot" aria-hidden="true"></span>localhost/book-library, search "Clean"</div>
+                <img src="assets/screens/02_search.png" width="1440" height="960" loading="lazy" alt="Book Library search results after typing Clean in the search box: the count reads Showing 1 of 8 books, with a single card for Clean Code by Robert C. Martin marked On Hold, 96 of 464 pages, 21% progress, 368 pages left and one note dated 16 December 2026.">
+              </div>
+            </div>
+            <figcaption><strong>Searching for Clean.</strong> One matching book, an updated result count and a Clear filters link, with no page reload.</figcaption>
+          </figure>
+
+          <figure class="plate" id="plate-03">
+            <div class="plate-frame">
+              <span class="plate-tab" aria-hidden="true">Plate 03</span>
+              <div class="browser">
+                <div class="browser-bar"><span class="dot" aria-hidden="true"></span>localhost/book-library, filter Reading</div>
+                <img src="assets/screens/03_filter_reading.png" width="1440" height="960" loading="lazy" alt="Book Library with the Reading status chip selected: the count reads Showing 3 of 8 books, with the Deep Work and Sapiens cards in full view and the top of a third reading card below.">
+              </div>
+            </div>
+            <figcaption><strong>The Reading chip.</strong> Three books are in progress; the count and the grid both update as the chip turns on.</figcaption>
+          </figure>
+
+          <figure class="plate" id="plate-04">
+            <div class="plate-frame">
+              <span class="plate-tab" aria-hidden="true">Plate 04</span>
+              <div class="browser">
+                <div class="browser-bar"><span class="dot" aria-hidden="true"></span>localhost/book-library, Add a book</div>
+                <img src="assets/screens/04_add_book_modal.png" width="1440" height="960" loading="lazy" alt="Book Library Add a book dialog over the dimmed collection: required fields for Title, Author, Total Pages (432) and Reading Status (Not started), a Current Page field at 0, an optional Start Date, and Cancel and Add to Library buttons.">
+              </div>
+            </div>
+            <figcaption><strong>Adding a book.</strong> Title, author, page count, status and an optional start date in one dialog.</figcaption>
+          </figure>
+
+          <figure class="plate" id="plate-05">
+            <div class="plate-frame">
+              <span class="plate-tab" aria-hidden="true">Plate 05</span>
+              <div class="browser">
+                <div class="browser-bar"><span class="dot" aria-hidden="true"></span>localhost/book-library, Edit book</div>
+                <img src="assets/screens/05_edit_book_modal.png" width="1440" height="960" loading="lazy" alt="Book Library Edit book dialog for Deep Work: Title Deep Work, Author Cal Newport, Total Pages 296, Current Page 154, Reading Status Reading, Start Date 10/28/2026, and Cancel and Save Changes buttons.">
+              </div>
+            </div>
+            <figcaption><strong>Editing Deep Work.</strong> The same form, pre-filled from the database; saving recalculates progress on the card behind it.</figcaption>
+          </figure>
+
+          <figure class="plate" id="plate-06">
+            <div class="plate-frame">
+              <span class="plate-tab" aria-hidden="true">Plate 06</span>
+              <div class="browser">
+                <div class="browser-bar"><span class="dot" aria-hidden="true"></span>localhost/book-library, Add a note</div>
+                <img src="assets/screens/06_note_modal.png" width="1440" height="960" loading="lazy" alt="Book Library Add a note dialog reading For Deep Work: a required note text area with a 0 of 1000 character counter and Cancel and Save Note buttons.">
+              </div>
+            </div>
+            <figcaption><strong>Writing a note.</strong> Every note names the book it belongs to and is saved with it.</figcaption>
+          </figure>
+
+          <figure class="plate" id="plate-07">
+            <div class="plate-frame">
+              <span class="plate-tab" aria-hidden="true">Plate 07</span>
+              <div class="browser">
+                <div class="browser-bar"><span class="dot" aria-hidden="true"></span>localhost/book-library, notes</div>
+                <img src="assets/screens/07_book_notes.png" width="1440" height="960" loading="lazy" alt="Book Library page scrolled to the cards' notes: Deep Work at 52% with two notes dated 20 and 18 December 2026, Sapiens at 63% with two notes dated 19 December and 4 December 2026, and below them The Midnight Library at 0% Not Started and Clean Code at 21% On Hold.">
+              </div>
+            </div>
+            <figcaption><strong>Notes in place.</strong> Each reflection sits inside its book's card with the date it was saved.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------- data -->
+    <section class="section" id="database" aria-labelledby="db-title">
+      <div class="wide data-grid">
+        <div class="data-copy">
+          <header class="sec-head">
+            <p class="sec-kicker">The data</p>
+            <h2 id="db-title">Two tables and the rules that keep them honest</h2>
+          </header>
+          <p>The database is two InnoDB tables in utf8mb4. <code>books</code> stores each title, author, page counts, optional start date and one of four statuses; <code>notes</code> belongs to one book through a foreign key. All reads and writes go through PDO prepared statements.</p>
+          <ul class="rules">
+            <li><code>chk_books_total_pages</code> checks that total_pages is greater than 0.</li>
+            <li><code>chk_books_current_page</code> checks that current_page never exceeds total_pages.</li>
+            <li><code>fk_notes_book</code> links notes.book_id to books.id with ON DELETE CASCADE.</li>
+            <li><code>status</code> is an ENUM of not_started, reading, completed and on_hold.</li>
+            <li>Indexes on status, title, updated_at and the note lookups cover the common reads.</li>
+          </ul>
+          <ul class="stack-list" aria-label="Stack">
+            <li>PHP 8 with PDO</li>
+            <li>MySQL / MariaDB</li>
+            <li>HTML, CSS and vanilla JavaScript</li>
+            <li>No framework, no build step</li>
+          </ul>
+        </div>
+
+        <div class="catalogue-card" role="group" aria-label="Seeded row counts in the book_library database">
+          <div class="catalogue-head"><span>book_library</span><span>seeded rows</span></div>
+          <dl class="catalogue-rows">
+            <div><dt><code>books</code></dt><dd>8</dd></div>
+            <div><dt><code>notes</code></dt><dd>8</dd></div>
+            <div><dt>total_pages</dt><dd>2,569</dd></div>
+            <div><dt>current_page</dt><dd>1,132</dd></div>
+            <div><dt>status: reading</dt><dd>3</dd></div>
+            <div><dt>status: completed</dt><dd>2</dd></div>
+            <div><dt>status: not_started</dt><dd>2</dd></div>
+            <div><dt>status: on_hold</dt><dd>1</dd></div>
+          </dl>
+          <p class="catalogue-note">Counts after importing <code>database.sql</code>. Notes attach to books through <code>notes.book_id</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ run -->
+    <section class="section run-section" id="run" aria-labelledby="run-title">
+      <div class="column">
+        <header class="sec-head">
+          <p class="sec-kicker">Run locally</p>
+          <h2 id="run-title">From download to shelf in four steps</h2>
+          <p class="sec-lede">GitHub Pages hosts this static showcase. The PHP application itself runs on XAMPP with Apache, PHP 8 and MySQL.</p>
+        </header>
+
+        <ol class="steps">
+          <li>
+            <h3>Start XAMPP</h3>
+            <p>Start Apache and MySQL from the XAMPP control panel.</p>
+          </li>
+          <li>
+            <h3>Copy the app into htdocs</h3>
+            <p>Copy the repository into <code>htdocs/book-library</code>, keeping <code>index.php</code>, the action scripts, <code>db.php</code>, <code>css/</code> and <code>js/</code> together.</p>
+          </li>
+          <li>
+            <h3>Import the database</h3>
+            <p>Import <code>database.sql</code> in phpMyAdmin or run <code>mysql -u root &lt; database.sql</code>. It creates <code>book_library</code>, both tables and the sample rows. Edit the constants at the top of <code>db.php</code> if your MySQL credentials differ from the XAMPP default of <code>root</code> with an empty password.</p>
+          </li>
+          <li>
+            <h3>Open the app</h3>
+            <p>Visit <code>http://localhost/book-library/</code>. There is no sign-in; the collection opens straight away.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- report -->
+    <section class="report-band" id="report" aria-labelledby="report-title">
+      <div class="wide">
+        <div class="handoff">
+          <div class="handoff-copy">
+            <p class="sec-kicker">Report and source</p>
+            <h2 id="report-title">The project report, 32 pages</h2>
+            <p>The report covers requirements, the ER diagram, the relational schema, implementation, testing and screenshots of the running app in its original colours. The repository carries the nine application files, the SQL script, the report and a README.</p>
+            <div class="handoff-actions">
+              <a class="btn btn-primary" href="Book_Library_Report.pdf">Open Book_Library_Report.pdf</a>
+              <a class="btn btn-ghost" href="https://github.com/baghdadsniper/book-library">Browse the source</a>
+            </div>
+            <p class="repo-line"><span>Shown on GitHub Pages at</span> <code>baghdadsniper.github.io/book-library</code></p>
+          </div>
+
+          <figure class="share-card">
+            <a href="assets/social/linkedin-1200x627.png">
+              <img src="assets/social/linkedin-1200x627.png" width="1200" height="627" loading="lazy" alt="Book Library LinkedIn card: the headline A personal reading tracker that stays out of your way above three facts and a screenshot of the collection with its notes, credited to Anas Ahmed Hassan, Alexandria National University.">
+            </a>
+            <figcaption>LinkedIn card from the social kit (1200 × 627). The Facebook card and five carousel slides sit beside it in <code>assets/social/</code>.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wide footer-grid">
+      <div class="footer-brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10 5.4 7.4 5.2 5 5.8V18c2.4-.6 5-.4 7 .8 2-1.2 4.6-1.4 7-.8V5.8c-2.4-.6-5-.4-7 .8z"/><path d="M12 6.6v12.2"/></svg>
+        </span>
+        <span class="footer-brand-text"><strong>Book Library</strong><small>The Reading Room</small></span>
+      </div>
+      <div class="footer-credit">
+        <strong>Anas Ahmed Hassan</strong>
+        <span>Alexandria National University</span>
+      </div>
+      <p class="footer-note">Individual Web Programming project. Built with PHP 8, PDO and MySQL as a single reading tracker with vanilla JavaScript and no framework.</p>
+      <p class="footer-fine">
+        <a href="https://github.com/baghdadsniper/book-library">github.com/baghdadsniper/book-library</a>
+        <a href="Book_Library_Report.pdf">Project report</a>
+        <a href="#overview">Back to top</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
