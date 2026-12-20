@@ -1,6 +1,6 @@
 # Book Library — social media kit
 
-Screenshots captured on 20 December 2026 from the local XAMPP build (PHP 8 + MySQL). Card images are in `cards/`.
+Screenshots captured on 20 December 2026 from the local XAMPP build (PHP 8 + MySQL). Card images are in `cards/` in this kit and in `docs/assets/social/` in the GitHub repository.
 
 ## LinkedIn
 
